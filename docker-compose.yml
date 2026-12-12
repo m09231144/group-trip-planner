@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: trip_planner_db
+    environment:
+      POSTGRES_USER: trip_user
+      POSTGRES_PASSWORD: trip_password
+      POSTGRES_DB: group_trip_planner
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks:
+      - appnet
+
+  app:
+    build: .
+    container_name: trip_planner_app
+    environment:
+      PORT: 3002
+      NODE_ID: app-container-1
+      DATABASE_URL: postgres://trip_user:trip_password@db:5432/group_trip_planner
+    ports:
+      - "3002:3002"
+    depends_on:
+      - db
+    networks:
+      - appnet
+
+volumes:
+  db_data:
+
+networks:
+  appnet:
+    driver: bridge
+    

@@ -13,133 +13,236 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background-color: #f7f4ec;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f1ea;
             color: #193653;
             line-height: 1.6;
         }
 
         header {
-            background-color: #193653;
+            background: linear-gradient(135deg, #193653 0%, #2c587d 100%);
             color: white;
-            padding: 25px;
+            padding: 36px 20px;
             text-align: center;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.12);
         }
 
         header h1 {
-            margin-bottom: 5px;
+            font-size: 30px;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        header p {
+            opacity: 0.9;
+            font-size: 15px;
         }
 
         main {
-            width: 90%;
-            max-width: 900px;
-            margin: 35px auto;
+            width: 92%;
+            max-width: 1000px;
+            margin: 30px auto;
         }
 
         .section {
-            background-color: white;
-            padding: 25px;
-            margin-bottom: 25px;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            background-color: #ffffff;
+            padding: 26px;
+            margin-bottom: 24px;
+            border-radius: 14px;
+            box-shadow: 0 4px 16px rgba(25, 54, 83, 0.07);
         }
 
         h2 {
-            margin-bottom: 18px;
+            margin-bottom: 14px;
             color: #193653;
+            font-size: 22px;
+        }
+
+        h3 {
+            margin-bottom: 12px;
+            color: #193653;
+            font-size: 18px;
         }
 
         .home-options {
             display: flex;
-            gap: 15px;
+            gap: 12px;
             flex-wrap: wrap;
+            margin-top: 14px;
         }
 
         button {
             background-color: #193653;
             color: white;
             border: none;
-            padding: 12px 20px;
-            border-radius: 7px;
+            padding: 10px 18px;
+            border-radius: 8px;
             cursor: pointer;
-            font-size: 15px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s ease;
         }
 
-        button:hover {
+        button:hover:not(:disabled) {
             background-color: #2c587d;
+            transform: translateY(-1px);
+        }
+
+        button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .primary-accent {
+            background-color: #2a6f97;
         }
 
         .delete-button {
-            background-color: #a33b3b;
+            background-color: #b63e3e;
         }
 
-        .delete-button:hover {
-            background-color: #812c2c;
+        .delete-button:hover:not(:disabled) {
+            background-color: #8f2d2d;
         }
 
         .secondary-button {
-            background-color: #777;
+            background-color: #6c757d;
+        }
+
+        .secondary-button:hover:not(:disabled) {
+            background-color: #545b62;
+        }
+
+        .success-button {
+            background-color: #1f7a3d;
+        }
+
+        .success-button:hover:not(:disabled) {
+            background-color: #165b2d;
+        }
+
+        .small-btn {
+            padding: 7px 13px;
+            font-size: 13px;
         }
 
         input, textarea {
             width: 100%;
-            padding: 12px;
-            margin-top: 7px;
-            margin-bottom: 15px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 15px;
+            padding: 11px 13px;
+            margin-top: 6px;
+            margin-bottom: 14px;
+            border: 1px solid #d5d0c5;
+            border-radius: 8px;
+            font-size: 14px;
+            background-color: #fcfbf9;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #2a6f97;
+            background-color: #fff;
         }
 
         label {
-            font-weight: bold;
+            font-weight: 600;
+            font-size: 14px;
+            color: #193653;
         }
 
         textarea {
-            min-height: 90px;
+            min-height: 75px;
             resize: vertical;
         }
 
         .hidden {
-            display: none;
+            display: none !important;
+        }
+
+        .trips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 18px;
+            margin-top: 12px;
         }
 
         .trip-card {
-            border: 1px solid #ddd;
-            border-radius: 10px;
-            padding: 20px;
-            margin-top: 15px;
+            border: 1px solid #e6e1d6;
+            border-radius: 12px;
+            overflow: hidden;
             background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+            display: flex;
+            flex-direction: column;
+            transition: all 0.25s ease;
         }
 
-        .trip-card h3 {
-            margin-bottom: 10px;
-            color: #193653;
+        .trip-card.deleted-trip {
+            border: 2px solid #d9534f;
+            background-color: #fdf3f2;
+            opacity: 0.85;
         }
 
-        .trip-card p {
-            margin-bottom: 7px;
+        .trip-cover {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            background-color: #dce4ec;
+        }
+
+        .trip-body {
+            padding: 18px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .trip-body h3 {
+            margin-bottom: 8px;
+            font-size: 20px;
+        }
+
+        .trip-body p {
+            margin-bottom: 6px;
+            font-size: 14px;
+            color: #364e68;
             overflow-wrap: anywhere;
+        }
+
+        .share-code {
+            background-color: #f3efe6;
+            padding: 9px 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
         }
 
         .trip-actions {
             display: flex;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
-            margin-top: 15px;
+            margin-top: auto;
+            padding-top: 14px;
         }
 
-        .share-code {
-            background-color: #f1eee5;
-            padding: 12px;
-            border-radius: 7px;
-            margin-top: 12px;
-            font-weight: bold;
+        .deleted-banner {
+            background-color: #f8d7da;
+            color: #842029;
+            border: 1px solid #f5c2c7;
+            padding: 14px 16px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            font-weight: 600;
         }
 
         .message {
-            margin-top: 12px;
-            font-weight: bold;
+            margin-top: 10px;
+            font-weight: 600;
+            font-size: 14px;
         }
 
         .error {
@@ -147,17 +250,153 @@
         }
 
         .success {
-            color: #24743b;
+            color: #1f7a3d;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            background: #f4f1ea;
+            padding: 8px;
+            border-radius: 10px;
+        }
+
+        .tab-btn {
+            background-color: transparent;
+            color: #193653;
+            padding: 9px 15px;
+            border-radius: 8px;
+        }
+
+        .tab-btn:hover:not(:disabled) {
+            background-color: #e4dfd3;
+            color: #193653;
+        }
+
+        .tab-btn.active {
+            background-color: #193653;
+            color: #ffffff;
+        }
+
+        .inline-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 10px;
+            align-items: end;
+            background-color: #f9f7f2;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #ebe6da;
+            margin-bottom: 16px;
+        }
+
+        .inline-form input {
+            margin-bottom: 0;
+        }
+
+        .edit-expense-box {
+            background-color: #eef6fb;
+            border: 1px solid #b6d4ea;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 16px;
+        }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            border: 1px solid #e7e3d8;
+            border-radius: 9px;
+            margin-bottom: 9px;
+            background: #fff;
+            flex-wrap: wrap;
+        }
+
+        .summary-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .stat-card {
+            background: #f4f1ea;
+            padding: 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .done-text {
+            text-decoration: line-through;
+            color: #888;
+        }
+
+        /* ميزة كسر التعادل في التصويت */
+        .tie-breaker-box {
+            margin-top: 16px;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1.5px dashed #2a6f97;
+            background-color: #f0f7fc;
+        }
+
+        .tie-breaker-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .tie-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .tie-chip {
+            padding: 6px 12px;
+            border-radius: 999px;
+            background-color: #ffffff;
+            border: 1px solid #b6d4ea;
+            font-size: 13px;
+            font-weight: 700;
+            color: #193653;
+        }
+
+        .tie-chip.active-spin {
+            background-color: #193653;
+            color: #ffffff;
+            border-color: #193653;
+            transform: scale(1.05);
+            transition: all 0.12s ease;
+        }
+
+        .tie-winner-banner {
+            margin-top: 12px;
+            padding: 11px 14px;
+            border-radius: 10px;
+            background-color: #e6f4ea;
+            border: 1px solid #a8dab5;
+            color: #137333;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         @media (max-width: 600px) {
-            main {
-                width: 94%;
-            }
-
-            .section {
-                padding: 18px;
-            }
+            main { width: 94%; }
+            .section { padding: 18px; }
         }
     </style>
 </head>
@@ -166,7 +405,7 @@
 
 <header>
     <h1>Group Trip Planner</h1>
-    <p>Plan your trips together with your friends</p>
+    <p>Plan, organize, and coordinate trips seamlessly with your group</p>
 </header>
 
 <main>
@@ -174,26 +413,27 @@
     <!-- الصفحة الرئيسية -->
     <section class="section" id="homeSection">
         <h2>Welcome!</h2>
-        <p>Start a new trip or join a trip with your friends.</p>
+        <p>Create a new trip plan or join an existing trip using a share code.</p>
 
         <div class="home-options">
-            <button onclick="showCreateForm()">Create a Trip</button>
-            <button onclick="showJoinForm()">Join a Trip</button>
+            <button onclick="showCreateForm()">+ Create a Trip</button>
+            <button class="primary-accent" onclick="showJoinForm()">Join a Trip</button>
         </div>
     </section>
 
-    <!-- نموذج إنشاء رحلة -->
+    <!-- نموذج إنشاء أو تعديل رحلة -->
     <section class="section hidden" id="tripFormSection">
         <h2 id="formTitle">Create a New Trip</h2>
 
         <form id="tripForm">
             <label for="destination">Destination</label>
-            <input
-                type="text"
-                id="destination"
-                placeholder="Enter destination"
-                required
-            >
+            <input type="text" id="destination" placeholder="e.g. Tokyo, Japan" required>
+
+            <label for="groupSize">Number of Travelers (Group Size)</label>
+            <input type="number" id="groupSize" min="1" value="2" placeholder="e.g. 4" required>
+
+            <label for="imageUrl">Cover Image URL (Optional)</label>
+            <input type="url" id="imageUrl" placeholder="https://example.com/photo.jpg (leave empty for default travel photo)">
 
             <label for="startDate">Start Date</label>
             <input type="date" id="startDate" required>
@@ -201,29 +441,14 @@
             <label for="endDate">End Date</label>
             <input type="date" id="endDate" required>
 
-            <label for="budget">Budget</label>
-            <input
-                type="number"
-                id="budget"
-                placeholder="Enter budget"
-                min="0"
-                step="0.01"
-            >
+            <label for="budget">Total Budget</label>
+            <input type="number" id="budget" placeholder="Enter budget" min="0" step="0.01">
 
-            <label for="places">Places to Visit</label>
-            <textarea
-                id="places"
-                placeholder="Enter places you want to visit"
-            ></textarea>
+            <label for="places">Overview / Key Places</label>
+            <textarea id="places" placeholder="Brief overview of places you want to visit"></textarea>
 
             <button type="submit" id="saveButton">Create Trip</button>
-            <button
-                type="button"
-                class="secondary-button"
-                onclick="cancelForm()"
-            >
-                Cancel
-            </button>
+            <button type="button" class="secondary-button" onclick="cancelForm()">Cancel</button>
         </form>
 
         <p id="formMessage" class="message"></p>
@@ -234,22 +459,11 @@
         <h2>Join a Trip</h2>
 
         <form id="joinForm">
-            <label for="shareCode">Enter Trip Share Code</label>
-            <input
-                type="text"
-                id="shareCode"
-                placeholder="Enter the code"
-                required
-            >
+            <label for="shareCode">Trip Share Code</label>
+            <input type="text" id="shareCode" placeholder="Enter 6-character share code" required>
 
             <button type="submit">Find Trip</button>
-            <button
-                type="button"
-                class="secondary-button"
-                onclick="cancelForm()"
-            >
-                Cancel
-            </button>
+            <button type="button" class="secondary-button" onclick="cancelForm()">Cancel</button>
         </form>
 
         <p id="joinMessage" class="message"></p>
@@ -258,7 +472,7 @@
     <!-- رحلات صاحبة الحساب -->
     <section class="section" id="myTripsSection">
         <h2>My Trips</h2>
-        <div id="myTripsList">
+        <div id="myTripsList" class="trips-grid">
             <p>No trips created yet.</p>
         </div>
     </section>
@@ -266,394 +480,519 @@
     <!-- الرحلة التي انضمت إليها الصديقة -->
     <section class="section hidden" id="joinedSection">
         <h2>Joined Trip</h2>
-        <div id="joinedTrip"></div>
+        <div id="joinedDeletedAlert" class="deleted-banner hidden">
+            Notice: This trip has been deleted by its creator. Editing and adding new items are disabled.
+        </div>
+        <div id="joinedTrip" class="trips-grid"></div>
+    </section>
+
+    <!-- مساحة إدارة الرحلة -->
+    <section class="section hidden" id="workspaceSection">
+        <div id="workspaceDeletedAlert" class="deleted-banner hidden">
+            This trip was deleted by the creator. Collaboration tools are now read-only/disabled.
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+                <h2 id="workspaceTitle" style="margin-bottom:4px;">Trip Planner</h2>
+                <p id="workspaceSubtitle" style="color:#555; font-size:14px;"></p>
+            </div>
+            <div style="display:flex; gap:8px;">
+                <button class="small-btn primary-accent" onclick="loadTripDetails()">Sync Now</button>
+                <button class="small-btn secondary-button" onclick="closeWorkspace()">Close</button>
+            </div>
+        </div>
+
+        <div class="tabs" style="margin-top:16px;">
+            <button type="button" class="tab-btn active" data-tab="itinerary" onclick="switchTab('itinerary')">Itinerary</button>
+            <button type="button" class="tab-btn" data-tab="expenses" onclick="switchTab('expenses')">Expenses & Budget</button>
+            <button type="button" class="tab-btn" data-tab="voting" onclick="switchTab('voting')">Place Voting</button>
+            <button type="button" class="tab-btn" data-tab="notes" onclick="switchTab('notes')">Group Notes</button>
+            <button type="button" class="tab-btn" data-tab="checklist" onclick="switchTab('checklist')">Checklist</button>
+        </div>
+
+        <!-- 1. الجدول اليومي -->
+        <div id="tab-itinerary" class="tab-panel">
+            <h3>Day-by-Day Itinerary</h3>
+            <form class="inline-form workspace-form" onsubmit="addActivity(event)">
+                <div>
+                    <label>Day #</label>
+                    <input type="number" id="actDay" min="1" value="1" required>
+                </div>
+                <div>
+                    <label>Time</label>
+                    <input type="text" id="actTime" placeholder="e.g. 10:00 AM">
+                </div>
+                <div>
+                    <label>Activity</label>
+                    <input type="text" id="actTitle" placeholder="Activity title" required>
+                </div>
+                <div>
+                    <label>Notes</label>
+                    <input type="text" id="actNotes" placeholder="Optional note">
+                </div>
+                <button type="submit">Add Activity</button>
+            </form>
+            <div id="activitiesList"></div>
+        </div>
+
+        <!-- 2. تقسيم المصاريف -->
+        <div id="tab-expenses" class="tab-panel hidden">
+            <h3>Expenses & Budget Tracker</h3>
+            <div class="summary-box" id="budgetSummaryBox"></div>
+            <form class="inline-form workspace-form" onsubmit="addExpense(event)">
+                <div>
+                    <label>Expense Title</label>
+                    <input type="text" id="expTitle" placeholder="e.g. Hotel / Dinner" required>
+                </div>
+                <div>
+                    <label>Amount</label>
+                    <input type="number" id="expAmount" step="0.01" min="0.01" placeholder="0.00" required>
+                </div>
+                <div>
+                    <label>Paid By</label>
+                    <input type="text" id="expPaidBy" placeholder="Member name" required>
+                </div>
+                <div>
+                    <label>Split Between (#)</label>
+                    <input type="number" id="expSplit" min="1" value="2" required>
+                </div>
+                <button type="submit">Add Expense</button>
+            </form>
+
+            <!-- نموذج تعديل مصروف قائم -->
+            <div id="editExpenseBox" class="edit-expense-box hidden">
+                <h3 style="margin-bottom:8px;">Edit Expense</h3>
+                <form class="inline-form" style="margin-bottom:0; padding:0; border:none; background:transparent;" onsubmit="saveEditedExpense(event)">
+                    <div>
+                        <label>Expense Title</label>
+                        <input type="text" id="editExpTitle" required>
+                    </div>
+                    <div>
+                        <label>Amount</label>
+                        <input type="number" id="editExpAmount" step="0.01" min="0.01" required>
+                    </div>
+                    <div>
+                        <label>Paid By</label>
+                        <input type="text" id="editExpPaidBy" required>
+                    </div>
+                    <div>
+                        <label>Split Between (#)</label>
+                        <input type="number" id="editExpSplit" min="1" required>
+                    </div>
+                    <div style="display:flex; gap:6px;">
+                        <button type="submit" class="success-button small-btn">Save</button>
+                        <button type="button" class="secondary-button small-btn" onclick="cancelEditExpense()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="expensesList"></div>
+        </div>
+
+        <!-- 3. التصويت على الأماكن -->
+        <div id="tab-voting" class="tab-panel hidden">
+            <h3>Place Suggestions & Voting</h3>
+            <form class="inline-form workspace-form" onsubmit="addSuggestion(event)">
+                <div>
+                    <label>Suggested Place</label>
+                    <input type="text" id="sugPlace" placeholder="Place or landmark name" required>
+                </div>
+                <div>
+                    <label>Suggested By</label>
+                    <input type="text" id="sugBy" placeholder="Your name">
+                </div>
+                <button type="submit">Suggest Place</button>
+            </form>
+            <div id="suggestionsList"></div>
+
+            <!-- صندوق كسر التعادل عند تساوي أعلى الأصوات -->
+            <div id="tieBreakerSection" class="tie-breaker-box hidden">
+                <div class="tie-breaker-header">
+                    <div>
+                        <strong>Tie Detected at Top Votes!</strong>
+                        <div id="tieBreakerSubtitle" style="font-size: 13px; color: #2c587d;"></div>
+                    </div>
+                    <button type="button" id="spinTieBtn" class="primary-accent small-btn" onclick="spinTieBreaker()">
+                        Fun Tie-Breaker Spin
+                    </button>
+                </div>
+                <div id="tieCandidatesList" class="tie-chips"></div>
+                <div id="tieWinnerResult" class="tie-winner-banner hidden"></div>
+            </div>
+        </div>
+
+        <!-- 4. لوحة الملاحظات -->
+        <div id="tab-notes" class="tab-panel hidden">
+            <h3>Group Notes & Announcements</h3>
+            <form class="inline-form workspace-form" onsubmit="addNote(event)">
+                <div>
+                    <label>Your Name</label>
+                    <input type="text" id="noteAuthor" placeholder="Name" required>
+                </div>
+                <div>
+                    <label>Message</label>
+                    <input type="text" id="noteContent" placeholder="Write a note for everyone..." required>
+                </div>
+                <button type="submit">Post Note</button>
+            </form>
+            <div id="notesList"></div>
+        </div>
+
+        <!-- 5. قائمة المهام -->
+        <div id="tab-checklist" class="tab-panel hidden">
+            <h3>Shared Checklist & Packing</h3>
+            <form class="inline-form workspace-form" onsubmit="addChecklistItem(event)">
+                <div>
+                    <label>Item / Task</label>
+                    <input type="text" id="chkItem" placeholder="e.g. Travel insurance" required>
+                </div>
+                <div>
+                    <label>Assigned To</label>
+                    <input type="text" id="chkAssigned" placeholder="Member name">
+                </div>
+                <button type="submit">Add Item</button>
+            </form>
+            <div id="checklistList"></div>
+        </div>
+
+        <p id="workspaceMessage" class="message"></p>
     </section>
 
 </main>
 
 <script>
     const tripForm = document.getElementById('tripForm');
+    const DEFAULT_COVER = 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=900&q=80';
 
     let editingTrip = null;
     let editingIsOwner = false;
     let joinedTripData = null;
+    let joinedTripDeleted = false;
+    let activeTrip = null;
+    let activeTripDeleted = false;
+    let currentExpenses = [];
+    let editingExpenseId = null;
+    let currentSuggestions = [];
+    let tieSpinInterval = null;
+    let lastTieSignature = '';
 
-    // إظهار نموذج إنشاء رحلة
+    function escapeHtml(str) {
+        return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function getVotes(item) {
+        return Number(item.votes_count ?? item.votes ?? 0);
+    }
+
+    async function copyShareCode(code, btnEl) {
+        if (!code) return;
+        const text = String(code);
+        try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(text);
+            } else {
+                const tempInput = document.createElement('input');
+                tempInput.value = text;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+            }
+            if (btnEl) {
+                const prevText = btnEl.textContent;
+                btnEl.textContent = 'Copied!';
+                setTimeout(() => {
+                    btnEl.textContent = prevText;
+                }, 1400);
+            }
+        } catch (err) {
+            console.error('Copy failed:', err);
+        }
+    }
+
     function showCreateForm() {
         editingTrip = null;
         editingIsOwner = false;
-
         tripForm.reset();
-
-        document.getElementById('formTitle').textContent =
-            'Create a New Trip';
-
-        document.getElementById('saveButton').textContent =
-            'Create Trip';
-
+        document.getElementById('groupSize').value = '2';
+        document.getElementById('formTitle').textContent = 'Create a New Trip';
+        document.getElementById('saveButton').textContent = 'Create Trip';
         document.getElementById('formMessage').textContent = '';
-
-        document.getElementById('tripFormSection')
-            .classList.remove('hidden');
-
-        document.getElementById('joinSection')
-            .classList.add('hidden');
-
-        document.getElementById('joinedSection')
-            .classList.add('hidden');
+        document.getElementById('tripFormSection').classList.remove('hidden');
+        document.getElementById('joinSection').classList.add('hidden');
     }
 
-    // إظهار نموذج الانضمام
     function showJoinForm() {
-        document.getElementById('joinSection')
-            .classList.remove('hidden');
-
-        document.getElementById('tripFormSection')
-            .classList.add('hidden');
-
+        document.getElementById('joinSection').classList.remove('hidden');
+        document.getElementById('tripFormSection').classList.add('hidden');
         document.getElementById('joinMessage').textContent = '';
     }
 
-    // إخفاء النماذج
     function cancelForm() {
-        document.getElementById('tripFormSection')
-            .classList.add('hidden');
-
-        document.getElementById('joinSection')
-            .classList.add('hidden');
+        document.getElementById('tripFormSection').classList.add('hidden');
+        document.getElementById('joinSection').classList.add('hidden');
     }
 
-    // تنسيق التاريخ
     function formatDate(date) {
         if (!date) return '';
-
         const parts = String(date).slice(0, 10).split('-');
-
+        if (parts.length !== 3) return String(date);
         return parts[2] + '/' + parts[1] + '/' + parts[0];
     }
 
-    // إظهار الرحلات التي أنشأتها صاحبة الجهاز
     async function loadMyTrips() {
         try {
             const response = await fetch('/api/trips');
-
-            if (!response.ok) {
-                throw new Error('Could not load trips');
-            }
-
+            if (!response.ok) throw new Error('Could not load trips');
             const trips = await response.json();
 
             const myTripsList = document.getElementById('myTripsList');
             myTripsList.innerHTML = '';
 
-            const myTrips = trips.filter(trip => {
-                return localStorage.getItem(
-                    'trip_owner_' + trip.id
-                );
-            });
+            const myTrips = trips.filter(trip => localStorage.getItem('trip_owner_' + trip.id));
 
             if (myTrips.length === 0) {
-                myTripsList.textContent = 'No trips created yet.';
+                myTripsList.innerHTML = '<p>No trips created yet.</p>';
                 return;
             }
 
             myTrips.forEach(trip => {
-                createTripCard(trip, true, myTripsList);
+                createTripCard(trip, true, myTripsList, false);
             });
-
         } catch (error) {
             console.error(error);
-
-            document.getElementById('myTripsList').textContent =
-                'Could not load trips.';
+            document.getElementById('myTripsList').innerHTML = '<p>Could not load trips.</p>';
         }
     }
 
-    // إنشاء بطاقة الرحلة
-    function createTripCard(trip, isOwner, container) {
+    function createTripCard(trip, isOwner, container, isDeleted = false) {
         const card = document.createElement('div');
-        card.className = 'trip-card';
+        card.className = 'trip-card' + (isDeleted ? ' deleted-trip' : '');
+
+        const img = document.createElement('img');
+        img.className = 'trip-cover';
+        img.src = trip.image_url ? trip.image_url : DEFAULT_COVER;
+        img.alt = trip.destination || 'Trip Cover';
+        img.onerror = function() { this.src = DEFAULT_COVER; };
+        card.appendChild(img);
+
+        const body = document.createElement('div');
+        body.className = 'trip-body';
 
         const title = document.createElement('h3');
-        title.textContent = trip.destination;
-        card.appendChild(title);
+        title.textContent = (trip.destination || 'Untitled Trip') + (isDeleted ? ' (Deleted)' : '');
+        body.appendChild(title);
 
-        const start = document.createElement('p');
-        start.textContent = 'Start Date: ' + formatDate(trip.start_date);
-        card.appendChild(start);
+        const travelers = document.createElement('p');
+        const count = Number(trip.group_size) || 1;
+        travelers.textContent = 'Travelers: ' + count + (count === 1 ? ' person' : ' people');
+        body.appendChild(travelers);
 
-        const end = document.createElement('p');
-        end.textContent = 'End Date: ' + formatDate(trip.end_date);
-        card.appendChild(end);
+        const dates = document.createElement('p');
+        dates.textContent = 'Dates: ' + formatDate(trip.start_date) + ' → ' + formatDate(trip.end_date);
+        body.appendChild(dates);
 
         const budget = document.createElement('p');
-        budget.textContent = 'Budget: ' +
-            (trip.budget === null ? 'Not specified' : trip.budget);
-        card.appendChild(budget);
+        budget.textContent = 'Budget: ' + (trip.budget === null || trip.budget === '' ? 'Not specified' : trip.budget);
+        body.appendChild(budget);
 
-        const places = document.createElement('p');
-        places.textContent = 'Places to Visit: ' +
-            (trip.places || 'Not specified');
-        card.appendChild(places);
+        if (trip.places) {
+            const places = document.createElement('p');
+            places.textContent = 'Places: ' + trip.places;
+            body.appendChild(places);
+        }
 
         const code = document.createElement('div');
         code.className = 'share-code';
-        code.textContent = 'Share Code: ' + trip.share_code;
-        card.appendChild(code);
+        const codeText = document.createElement('span');
+        codeText.textContent = 'Share Code: ' + (trip.share_code || '');
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'small-btn secondary-button';
+        copyBtn.textContent = 'Copy';
+        copyBtn.onclick = function() { copyShareCode(trip.share_code, copyBtn); };
+        code.appendChild(codeText);
+        code.appendChild(copyBtn);
+        body.appendChild(code);
 
         const actions = document.createElement('div');
         actions.className = 'trip-actions';
 
+        const openBtn = document.createElement('button');
+        openBtn.className = 'primary-accent';
+        openBtn.textContent = 'Manage Trip';
+        openBtn.disabled = isDeleted;
+        openBtn.onclick = function() { openWorkspace(trip); };
+        actions.appendChild(openBtn);
+
         const editButton = document.createElement('button');
-        editButton.textContent = 'Edit Trip';
-
-        editButton.onclick = function() {
-            editTrip(trip, isOwner);
-        };
-
+        editButton.textContent = 'Edit';
+        editButton.disabled = isDeleted;
+        editButton.onclick = function() { editTrip(trip, isOwner); };
         actions.appendChild(editButton);
 
         if (isOwner) {
             const deleteButton = document.createElement('button');
-            deleteButton.textContent = 'Delete Trip';
+            deleteButton.textContent = 'Delete';
             deleteButton.className = 'delete-button';
-
-            deleteButton.onclick = function() {
-                deleteTrip(trip.id);
-            };
-
+            deleteButton.onclick = function() { deleteTrip(trip.id); };
             actions.appendChild(deleteButton);
         }
 
-        card.appendChild(actions);
+        body.appendChild(actions);
+        card.appendChild(body);
         container.appendChild(card);
     }
 
-    // حفظ رحلة جديدة أو تعديل رحلة
     tripForm.addEventListener('submit', async function(event) {
         event.preventDefault();
 
-        const destination =
-            document.getElementById('destination').value.trim();
-
-        const startDate =
-            document.getElementById('startDate').value;
-
-        const endDate =
-            document.getElementById('endDate').value;
-
-        const budget =
-            document.getElementById('budget').value;
-
-        const places =
-            document.getElementById('places').value.trim();
-
+        const destination = document.getElementById('destination').value.trim();
+        const groupSize = Number(document.getElementById('groupSize').value || 1);
+        const imageUrl = document.getElementById('imageUrl').value.trim();
+        const startDate = document.getElementById('startDate').value;
+        const endDate = document.getElementById('endDate').value;
+        const budget = document.getElementById('budget').value;
+        const places = document.getElementById('places').value.trim();
         const message = document.getElementById('formMessage');
 
         if (endDate < startDate) {
-            message.textContent =
-                'End date must be after start date.';
+            message.textContent = 'End date must be after start date.';
+            message.className = 'message error';
+            return;
+        }
+
+        if (groupSize < 1) {
+            message.textContent = 'Group size must be at least 1 person.';
             message.className = 'message error';
             return;
         }
 
         const tripData = {
-            destination: destination,
+            destination,
+            group_size: groupSize,
+            image_url: imageUrl,
             start_date: startDate,
             end_date: endDate,
-            budget: budget === '' ? null : budget,
-            places: places
+            budget: budget === '' ? null : Number(budget),
+            places
         };
 
         try {
             let response;
-
             if (editingTrip) {
                 tripData.share_code = editingTrip.share_code;
-
-                response = await fetch(
-                    '/api/trips/' + editingTrip.id,
-                    {
-                        method: 'PUT',
-                        headers: {
-                            'Content-Type': 'application/json'
-                        },
-                        body: JSON.stringify(tripData)
-                    }
-                );
-
+                response = await fetch('/api/trips/' + editingTrip.id, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(tripData)
+                });
             } else {
                 response = await fetch('/api/trips', {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
+                    headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(tripData)
                 });
             }
 
             const result = await response.json();
-
             if (!response.ok) {
+                if (result.deleted) handleTripDeletedState();
                 throw new Error(result.error || 'Something went wrong');
             }
 
             if (!editingTrip) {
-                localStorage.setItem(
-                    'trip_owner_' + result.id,
-                    result.owner_token
-                );
-
-                alert(
-                    'Trip created successfully!\nYour share code is: ' +
-                    result.share_code
-                );
-
+                localStorage.setItem('trip_owner_' + result.id, result.owner_token);
+                alert('Trip created successfully!\nYour share code is: ' + result.share_code);
             } else {
-                if (editingIsOwner) {
-                    alert('Trip updated successfully!');
-                } else {
-                    alert('Trip updated successfully!');
-
-                    const updatedTrip = await findTripByCode(
-                        result.share_code
-                    );
-
-                    if (updatedTrip) {
-                        joinedTripData = updatedTrip;
-                        displayJoinedTrip(updatedTrip);
-                    }
+                alert('Trip updated successfully!');
+                if (activeTrip && activeTrip.id === result.id) {
+                    activeTrip = result;
+                    loadTripDetails();
+                }
+                if (!editingIsOwner && joinedTripData && joinedTripData.id === result.id) {
+                    joinedTripData = result;
+                    displayJoinedTrip(result, false);
                 }
             }
 
             tripForm.reset();
-
             editingTrip = null;
             editingIsOwner = false;
-
             cancelForm();
             await loadMyTrips();
-
         } catch (error) {
             console.error(error);
-
             message.textContent = error.message;
             message.className = 'message error';
         }
     });
 
-    // البحث عن رحلة بالكود
-    document.getElementById('joinForm')
-        .addEventListener('submit', async function(event) {
-            event.preventDefault();
+    document.getElementById('joinForm').addEventListener('submit', async function(event) {
+        event.preventDefault();
+        const code = document.getElementById('shareCode').value.trim().toUpperCase();
+        const message = document.getElementById('joinMessage');
 
-            const code = document.getElementById('shareCode')
-                .value.trim().toUpperCase();
+        try {
+            const trip = await findTripByCode(code);
+            joinedTripData = trip;
+            joinedTripDeleted = false;
+            document.getElementById('joinedDeletedAlert').classList.add('hidden');
+            document.getElementById('joinedSection').classList.remove('hidden');
+            displayJoinedTrip(trip, false);
+            openWorkspace(trip);
 
-            const message = document.getElementById('joinMessage');
-
-            try {
-                const trip = await findTripByCode(code);
-
-                if (!trip) {
-                    throw new Error('Trip not found. Check the code.');
-                }
-
-                joinedTripData = trip;
-
-                document.getElementById('joinedSection')
-                    .classList.remove('hidden');
-
-                displayJoinedTrip(trip);
-
-                message.textContent = 'Trip found successfully!';
-                message.className = 'message success';
-
-                document.getElementById('joinedSection')
-                    .scrollIntoView({ behavior: 'smooth' });
-
-            } catch (error) {
-                message.textContent = error.message;
-                message.className = 'message error';
-            }
-        });
-
-    // البحث عن الرحلة من قاعدة البيانات
-    async function findTripByCode(code) {
-        const response = await fetch(
-            '/api/trips/code/' + encodeURIComponent(code)
-        );
-
-        const result = await response.json();
-
-        if (!response.ok) {
-            throw new Error(result.error || 'Trip not found');
+            message.textContent = 'Trip found successfully!';
+            message.className = 'message success';
+        } catch (error) {
+            message.textContent = error.message;
+            message.className = 'message error';
         }
+    });
 
+    async function findTripByCode(code) {
+        const response = await fetch('/api/trips/code/' + encodeURIComponent(code));
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Trip not found');
         return result;
     }
 
-    // إظهار رحلة الصديقة
-    function displayJoinedTrip(trip) {
+    function displayJoinedTrip(trip, isDeleted = false) {
         const container = document.getElementById('joinedTrip');
-
         container.innerHTML = '';
-
-        createTripCard(trip, false, container);
+        createTripCard(trip, false, container, isDeleted);
     }
 
-    // تعديل الرحلة
     function editTrip(trip, isOwner) {
         editingTrip = trip;
         editingIsOwner = isOwner;
 
-        document.getElementById('destination').value =
-            trip.destination || '';
+        document.getElementById('destination').value = trip.destination || '';
+        document.getElementById('groupSize').value = trip.group_size || 2;
+        document.getElementById('imageUrl').value = trip.image_url || '';
+        document.getElementById('startDate').value = String(trip.start_date).slice(0, 10);
+        document.getElementById('endDate').value = String(trip.end_date).slice(0, 10);
+        document.getElementById('budget').value = trip.budget === null ? '' : trip.budget;
+        document.getElementById('places').value = trip.places || '';
 
-        document.getElementById('startDate').value =
-            String(trip.start_date).slice(0, 10);
-
-        document.getElementById('endDate').value =
-            String(trip.end_date).slice(0, 10);
-
-        document.getElementById('budget').value =
-            trip.budget === null ? '' : trip.budget;
-
-        document.getElementById('places').value =
-            trip.places || '';
-
-        document.getElementById('formTitle').textContent =
-            'Edit Trip';
-
-        document.getElementById('saveButton').textContent =
-            'Save Changes';
-
+        document.getElementById('formTitle').textContent = 'Edit Trip';
+        document.getElementById('saveButton').textContent = 'Save Changes';
         document.getElementById('formMessage').textContent = '';
 
-        document.getElementById('tripFormSection')
-            .classList.remove('hidden');
-
-        document.getElementById('joinSection')
-            .classList.add('hidden');
-
-        document.getElementById('tripFormSection')
-            .scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('tripFormSection').classList.remove('hidden');
+        document.getElementById('joinSection').classList.add('hidden');
+        document.getElementById('tripFormSection').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // حذف الرحلة - لصاحبة الرحلة فقط
     async function deleteTrip(id) {
-        const confirmed = confirm(
-            'Are you sure you want to delete this trip?'
-        );
+        if (!confirm('Are you sure you want to delete this trip?')) return;
 
-        if (!confirmed) {
-            return;
-        }
-
-        const ownerToken = localStorage.getItem(
-            'trip_owner_' + id
-        );
-
+        const ownerToken = localStorage.getItem('trip_owner_' + id);
         if (!ownerToken) {
             alert('You are not allowed to delete this trip.');
             return;
@@ -662,31 +1001,616 @@
         try {
             const response = await fetch('/api/trips/' + id, {
                 method: 'DELETE',
-                headers: {
-                    'x-owner-token': ownerToken
-                }
+                headers: { 'x-owner-token': ownerToken }
             });
-
             const result = await response.json();
-
-            if (!response.ok) {
-                throw new Error(result.error || 'Could not delete trip');
-            }
+            if (!response.ok) throw new Error(result.error || 'Could not delete trip');
 
             localStorage.removeItem('trip_owner_' + id);
-
+            if (activeTrip && activeTrip.id === id) {
+                closeWorkspace();
+            }
+            if (joinedTripData && joinedTripData.id === id) {
+                joinedTripDeleted = true;
+                document.getElementById('joinedDeletedAlert').classList.remove('hidden');
+                displayJoinedTrip(joinedTripData, true);
+            }
             alert('Trip deleted successfully!');
-
             await loadMyTrips();
-
         } catch (error) {
             alert(error.message);
         }
     }
 
-    // تحميل الرحلات عند فتح الصفحة
-    loadMyTrips();
+    function handleTripDeletedState() {
+        activeTripDeleted = true;
+        cancelEditExpense();
+        document.getElementById('workspaceDeletedAlert').classList.remove('hidden');
+        document.querySelectorAll('#workspaceSection input, #workspaceSection button[type="submit"], #spinTieBtn, .edit-expense-btn').forEach(el => {
+            el.disabled = true;
+        });
 
+        if (joinedTripData && activeTrip && joinedTripData.id === activeTrip.id) {
+            joinedTripDeleted = true;
+            document.getElementById('joinedDeletedAlert').classList.remove('hidden');
+            displayJoinedTrip(joinedTripData, true);
+        }
+    }
+
+    function openWorkspace(trip) {
+        activeTrip = trip;
+        activeTripDeleted = false;
+        cancelEditExpense();
+        document.getElementById('workspaceDeletedAlert').classList.add('hidden');
+        document.querySelectorAll('#workspaceSection input, #workspaceSection button[type="submit"], #spinTieBtn, .edit-expense-btn').forEach(el => {
+            el.disabled = false;
+        });
+
+        const count = Number(trip.group_size) || 1;
+        document.getElementById('expSplit').value = count;
+        document.getElementById('workspaceTitle').textContent = (trip.destination || 'Trip') + ' — Trip Hub';
+        document.getElementById('workspaceSubtitle').textContent =
+            `Share Code: ${trip.share_code} | Travelers: ${count} | Dates: ${formatDate(trip.start_date)} → ${formatDate(trip.end_date)}`;
+        document.getElementById('workspaceMessage').textContent = '';
+        document.getElementById('workspaceSection').classList.remove('hidden');
+        document.getElementById('workspaceSection').scrollIntoView({ behavior: 'smooth' });
+        loadTripDetails();
+    }
+
+    function closeWorkspace() {
+        activeTrip = null;
+        cancelEditExpense();
+        document.getElementById('workspaceSection').classList.add('hidden');
+    }
+
+    function switchTab(tabName) {
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.tab === tabName);
+        });
+        document.querySelectorAll('.tab-panel').forEach(panel => {
+            panel.classList.toggle('hidden', panel.id !== 'tab-' + tabName);
+        });
+    }
+
+    function showWorkspaceMsg(msg, isError = false) {
+        const el = document.getElementById('workspaceMessage');
+        el.textContent = msg;
+        el.className = 'message ' + (isError ? 'error' : 'success');
+    }
+
+    async function loadTripDetails() {
+        if (!activeTrip) return;
+        try {
+            const res = await fetch('/api/trips/' + activeTrip.id + '/details');
+            const data = await res.json();
+            if (!res.ok) {
+                if (data.deleted) handleTripDeletedState();
+                throw new Error(data.error || 'Could not load trip details');
+            }
+
+            if (data.trip) {
+                activeTrip = data.trip;
+                const count = Number(data.trip.group_size) || 1;
+                document.getElementById('workspaceSubtitle').textContent =
+                    `Share Code: ${data.trip.share_code} | Travelers: ${count} | Dates: ${formatDate(data.trip.start_date)} → ${formatDate(data.trip.end_date)}`;
+            }
+
+            renderActivities(data.activities || []);
+            renderExpenses(data.expenses || [], activeTrip, data.budgetSummary);
+            renderSuggestions(data.suggestions || []);
+            renderNotes(data.notes || []);
+            renderChecklist(data.checklist || []);
+        } catch (error) {
+            console.error(error);
+            showWorkspaceMsg(error.message, true);
+        }
+    }
+
+    function renderActivities(activities) {
+        const list = document.getElementById('activitiesList');
+        if (!activities.length) {
+            list.innerHTML = '<p>No activities planned yet.</p>';
+            return;
+        }
+
+        list.innerHTML = activities.map(act => `
+            <div class="item-row">
+                <div>
+                    <strong>Day ${escapeHtml(act.day_number)}</strong>
+                    ${act.time_slot ? `<span> (${escapeHtml(act.time_slot)})</span>` : ''}
+                    — <span>${escapeHtml(act.title)}</span>
+                    ${act.notes ? `<div style="font-size:13px; color:#555;">${escapeHtml(act.notes)}</div>` : ''}
+                </div>
+                <button class="small-btn delete-button" ${activeTripDeleted ? 'disabled' : ''} onclick="deleteActivity(${act.id})">Delete</button>
+            </div>
+        `).join('');
+    }
+
+    async function addActivity(e) {
+        e.preventDefault();
+        if (!activeTrip || activeTripDeleted) return;
+
+        const payload = {
+            share_code: activeTrip.share_code,
+            day_number: Number(document.getElementById('actDay').value || 1),
+            time_slot: document.getElementById('actTime').value.trim(),
+            title: document.getElementById('actTitle').value.trim(),
+            notes: document.getElementById('actNotes').value.trim()
+        };
+
+        try {
+            const res = await fetch('/api/trips/' + activeTrip.id + '/activities', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (!res.ok) {
+                if (data.deleted) handleTripDeletedState();
+                throw new Error(data.error || 'Could not add activity');
+            }
+            document.getElementById('actTime').value = '';
+            document.getElementById('actTitle').value = '';
+            document.getElementById('actNotes').value = '';
+            showWorkspaceMsg('Activity added!');
+            loadTripDetails();
+        } catch (err) {
+            showWorkspaceMsg(err.message, true);
+        }
+    }
+
+    async function deleteActivity(activityId) {
+        if (!activeTrip || activeTripDeleted) return;
+        try {
+            const url = '/api/trips/' + activeTrip.id + '/activities/' + activityId + '?share_code=' + encodeURIComponent(activeTrip.share_code);
+            const res = await fetch(url, {
+                method: 'DELETE'
+            });
+            const data = await res.json();
+            if (!res.ok) {
+                if (data.deleted) handleTripDeletedState();
+                throw new Error(data.error || 'Could not delete activity');
+            }
+            loadTripDetails();
+        } catch (err) {
+            showWorkspaceMsg(err.message, true);
+        }
+    }
+
+    function renderExpenses(expenses, trip, budgetSummary) {
+        currentExpenses = Array.isArray(expenses) ? [...expenses] : [];
+
+        const totalSpent = budgetSummary && budgetSummary.totalSpent !== undefined
+            ? Number(budgetSummary.totalSpent)
+            : currentExpenses.reduce((sum, exp) => sum + Number(exp.amount || 0), 0);
+
+        const groupCount = Math.max(1, Number(trip && trip.group_size ? trip.group_size : 1));
+        const perPerson = budgetSummary && budgetSummary.perPersonSpent !== undefined
+            ? Number(budgetSummary.perPersonSpent)
+            : totalSpent / groupCount;
+
+        const hasBudget = trip && trip.budget !== null && trip.budget !== '' && !Number.isNaN(Number(trip.budget));
+        const remaining = budgetSummary && budgetSummary.remainingBudget !== null && budgetSummary.remainingBudget !== undefined
+            ? Number(budgetSummary.remainingBudget)
+            : (hasBudget ? Number(trip.budget) - totalSpent : null);
+
+        document.getElementById('budgetSummaryBox').innerHTML = `
+            <div class="stat-card">Total Spent<br><span>${totalSpent.toFixed(2)}</span></div>
+            <div class="stat-card">Per Person (${groupCount})<br><span>${perPerson.toFixed(2)}</span></div>
+            <div class="stat-card">Remaining Budget<br><span>${remaining === null ? 'N/A' : remaining.toFixed(2)}</span></div>
+        `;
+
+        const list = document.getElementById('expensesList');
+        if (!currentExpenses.length) {
+            list.innerHTML = '<p>No expenses recorded yet.</p>';
+            return;
+        }
+
+        list.innerHTML = currentExpenses.map(exp => `
+            <div class="item-row">
+                <div>
+                    <strong>${escapeHtml(exp.title)}</strong> — ${Number(exp.amount || 0).toFixed(2)}
+                    <div style="font-size:13px; color:#555;">
+                        Paid by: ${escapeHtml(exp.paid_by)} | Split between: ${Number(exp.split_count || 1)}
+                    </div>
+                </div>
+                <button type="button" class="small-btn secondary-button edit-expense-btn" ${activeTripDeleted ? 'disabled' : ''} onclick="startEditExpense(${exp.id})">
+                    Edit
+                </button>
+            </div>
+        `).join('');
+    }
+
+    function startEditExpense(expenseId) {
+        if (activeTripDeleted) return;
+        const exp = currentExpenses.find(item => Number(item.id) === Number(expenseId));
+        if (!exp) return;
+
+        editingExpenseId = exp.id;
+        document.getElementById('editExpTitle').value = exp.title || '';
+        document.getElementById('editExpAmount').value = exp.amount ?? '';
+        document.getElementById('editExpPaidBy').value = exp.paid_by || '';
+        document.getElementById('editExpSplit').value = exp.split_count || (activeTrip ? activeTrip.group_size : 1) || 1;
+        document.getElementById('editExpenseBox').classList.remove('hidden');
+        document.getElementById('editExpenseBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function cancelEditExpense() {
+        editingExpenseId = null;
+        const box = document.getElementById('editExpenseBox');
+        if (box) box.classList.add('hidden');
+    }
+
+    async function saveEditedExpense(e) {
+        e.preventDefault();
+        if (!activeTrip || activeTripDeleted || editingExpenseId === null) return;
+
+        const payload = {
+            share_code: activeTrip.share_code,
+            title: document.getElementById('editExpTitle').value.trim(),
+            amount: Number(document.getElementById('editExpAmount').value),
+            paid_by: document.getElementById('editExpPaidBy').value.trim(),
+            split_count: Number(document.getElementById('editExpSplit').value || 1)
+        };
+
+        try {
+            const res = await fetch('/api/trips/' + activeTrip.id + '/expenses/' + editingExpenseId, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (!res.ok) {
+                if (data.deleted) handleTripDeletedState();
+                throw new Error(data.error || 'Could not update expense');
+            }
+            cancelEditExpense();
+            showWorkspaceMsg('Expense updated!');
+            loadTripDetails();
+        } catch (err) {
+            showWorkspaceMsg(err.message, true);
+        }
+    }
+
+    async function addExpense(e) {
+        e.preventDefault();
+        if (!activeTrip || activeTripDeleted) return;
+
+        const payload = {
+            share_code: activeTrip.share_code,
+            title: document.getElementById('expTitle').value.trim(),
+            amount: Number(document.getElementById('expAmount').value),
+            paid_by: document.getElementById('expPaidBy').value.trim(),
+            split_count: Number(document.getElementById('expSplit').value || 1)
+        };
+
+        try {
+            const res = await fetch('/api/trips/' + activeTrip.id + '/expenses', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (!res.ok) {
+                if (data.deleted) handleTripDeletedState();
+                throw new Error(data.error || 'Could not add expense');
+            }
+            document.getElementById('expTitle').value = '';
+            document.getElementById('expAmount').value = '';
+            document.getElementById('expPaidBy').value = '';
+            showWorkspaceMsg('Expense added!');
+            loadTripDetails();
+        } catch (err) {
+            showWorkspaceMsg(err.message, true);
+        }
+    }
+
+    function renderSuggestions(suggestions) {
+        currentSuggestions = Array.isArray(suggestions) ? [...suggestions] : [];
+        const list = document.getElementById('suggestionsList');
+
+        if (!currentSuggestions.length) {
+            list.innerHTML = '<p>No place suggestions yet.</p>';
+            renderTieBreaker([]);
+            return;
+        }
+
+        const sorted = [...currentSuggestions].sort((a, b) => getVotes(b) - getVotes(a));
+
+        list.innerHTML = sorted.map(sug => {
+            const votes = getVotes(sug);
+            return `
+                <div class="item-row">
+                    <div>
+                        <strong>${escapeHtml(sug.place_name || sug.title || '')}</strong>
+                        <span>(${votes} ${votes === 1 ? 'vote' : 'votes'})</span>
+                        ${sug.suggested_by ? `<div style="font-size:13px; color:#555;">Suggested by: ${escapeHtml(sug.suggested_by)}</div>` : ''}
+                    </div>
+                    <div style="display:flex; gap:6px;">
+                        <button class="small-btn" ${activeTripDeleted ? 'disabled' : ''} onclick="voteSuggestion(${sug.id}, 1)">+1 Vote</button>
+                        <button class="small-btn secondary-button" ${activeTripDeleted ? 'disabled' : ''} onclick="voteSuggestion(${sug.id}, -1)">-1</button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        renderTieBreaker(sorted);
+    }
+
+    async function addSuggestion(e) {
+        e.preventDefault();
+        if (!activeTrip || activeTripDeleted) return;
+
+        const payload = {
+            share_code: activeTrip.share_code,
+            place_name: document.getElementById('sugPlace').value.trim(),
+            suggested_by: document.getElementById('sugBy').value.trim()
+        };
+
+        try {
+            const res = await fetch('/api/trips/' + activeTrip.id + '/suggestions', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (!res.ok) {
+                if (data.deleted) handleTripDeletedState();
+                throw new Error(data.error || 'Could not add suggestion');
+            }
+            document.getElementById('sugPlace').value = '';
+            showWorkspaceMsg('Place suggestion added!');
+            loadTripDetails();
+        } catch (err) {
+            showWorkspaceMsg(err.message, true);
+        }
+    }
+
+    async function voteSuggestion(suggestionId, delta) {
+        if (!activeTrip || activeTripDeleted) return;
+        try {
+            const res = await fetch('/api/trips/' + activeTrip.id + '/suggestions/' + suggestionId + '/vote', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    share_code: activeTrip.share_code,
+                    delta
+                })
+            });
+            const data = await res.json();
+            if (!res.ok) {
+                if (data.deleted) handleTripDeletedState();
+                throw new Error(data.error || 'Could not update vote');
+            }
+            loadTripDetails();
+        } catch (err) {
+            showWorkspaceMsg(err.message, true);
+        }
+    }
+
+    function renderTieBreaker(items = []) {
+        const section = document.getElementById('tieBreakerSection');
+        const subtitle = document.getElementById('tieBreakerSubtitle');
+        const candidatesEl = document.getElementById('tieCandidatesList');
+        const winnerEl = document.getElementById('tieWinnerResult');
+        const spinBtn = document.getElementById('spinTieBtn');
+
+        if (!section || !subtitle || !candidatesEl || !winnerEl || !spinBtn) return;
+
+        const maxVotes = items.reduce((max, item) => {
+            const v = getVotes(item);
+            return v > max ? v : max;
+        }, 0);
+
+        const tiedItems = maxVotes > 0
+            ? items.filter(item => getVotes(item) === maxVotes)
+            : [];
+
+        if (tiedItems.length < 2) {
+            section.classList.add('hidden');
+            winnerEl.classList.add('hidden');
+            winnerEl.innerHTML = '';
+            lastTieSignature = '';
+            if (tieSpinInterval) {
+                clearInterval(tieSpinInterval);
+                tieSpinInterval = null;
+            }
+            return;
+        }
+
+        const signature = tiedItems
+            .map(i => `${i.id}:${maxVotes}`)
+            .sort()
+            .join('|');
+
+        section.classList.remove('hidden');
+        subtitle.textContent = `${tiedItems.length} places are tied at ${maxVotes} vote${maxVotes === 1 ? '' : 's'} each.`;
+
+        if (signature !== lastTieSignature) {
+            lastTieSignature = signature;
+            winnerEl.classList.add('hidden');
+            winnerEl.innerHTML = '';
+        }
+
+        candidatesEl.innerHTML = tiedItems
+            .map((item, idx) => {
+                const name = item.place_name || item.title || 'Place';
+                return `<span class="tie-chip" data-tie-index="${idx}">${escapeHtml(name)} (${maxVotes})</span>`;
+            })
+            .join('');
+
+        spinBtn.disabled = activeTripDeleted;
+        window._currentTiedPlaces = tiedItems;
+    }
+
+    function spinTieBreaker() {
+        if (activeTripDeleted) return;
+        const tiedItems = window._currentTiedPlaces || [];
+        if (tiedItems.length < 2) return;
+
+        const chips = Array.from(document.querySelectorAll('#tieCandidatesList .tie-chip'));
+        const winnerEl = document.getElementById('tieWinnerResult');
+        const spinBtn = document.getElementById('spinTieBtn');
+        if (!chips.length || !winnerEl || !spinBtn) return;
+
+        if (tieSpinInterval) {
+            clearInterval(tieSpinInterval);
+            tieSpinInterval = null;
+        }
+
+        spinBtn.disabled = true;
+        winnerEl.classList.add('hidden');
+
+        let step = 0;
+        const totalSteps = 12;
+        const chosenIndex = Math.floor(Math.random() * tiedItems.length);
+
+        tieSpinInterval = setInterval(() => {
+            chips.forEach(c => c.classList.remove('active-spin'));
+            const highlightIdx = step < totalSteps - 1 ? step % chips.length : chosenIndex;
+            if (chips[highlightIdx]) chips[highlightIdx].classList.add('active-spin');
+
+            step++;
+            if (step >= totalSteps) {
+                clearInterval(tieSpinInterval);
+                tieSpinInterval = null;
+
+                chips.forEach(c => c.classList.remove('active-spin'));
+                if (chips[chosenIndex]) chips[chosenIndex].classList.add('active-spin');
+
+                const winner = tiedItems[chosenIndex];
+                const winnerName = winner.place_name || winner.title || 'Selected Place';
+
+                winnerEl.innerHTML = `
+                    <span>Tie-Breaker Winner: ${escapeHtml(winnerName)}</span>
+                    <button type="button" class="success-button small-btn" ${activeTripDeleted ? 'disabled' : ''} onclick="voteSuggestion(${winner.id}, 1)">
+                        +1 Vote to Break Tie
+                    </button>
+                `;
+                winnerEl.classList.remove('hidden');
+                spinBtn.disabled = activeTripDeleted;
+            }
+        }, 90);
+    }
+
+    function renderNotes(notes) {
+        const list = document.getElementById('notesList');
+        if (!notes.length) {
+            list.innerHTML = '<p>No group notes yet.</p>';
+            return;
+        }
+
+        list.innerHTML = notes.map(note => `
+            <div class="item-row">
+                <div>
+                    <strong>${escapeHtml(note.author_name || 'Member')}</strong>:
+                    <span>${escapeHtml(note.content || '')}</span>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    async function addNote(e) {
+        e.preventDefault();
+        if (!activeTrip || activeTripDeleted) return;
+
+        const payload = {
+            share_code: activeTrip.share_code,
+            author_name: document.getElementById('noteAuthor').value.trim(),
+            content: document.getElementById('noteContent').value.trim()
+        };
+
+        try {
+            const res = await fetch('/api/trips/' + activeTrip.id + '/notes', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (!res.ok) {
+                if (data.deleted) handleTripDeletedState();
+                throw new Error(data.error || 'Could not post note');
+            }
+            document.getElementById('noteContent').value = '';
+            showWorkspaceMsg('Note posted!');
+            loadTripDetails();
+        } catch (err) {
+            showWorkspaceMsg(err.message, true);
+        }
+    }
+
+    function renderChecklist(items) {
+        const list = document.getElementById('checklistList');
+        if (!items.length) {
+            list.innerHTML = '<p>No checklist items yet.</p>';
+            return;
+        }
+
+        list.innerHTML = items.map(item => `
+            <div class="item-row">
+                <div class="${item.is_done ? 'done-text' : ''}">
+                    <strong>${escapeHtml(item.item_name || item.item_text || item.title || '')}</strong>
+                    ${item.assigned_to ? `<span> — Assigned to: ${escapeHtml(item.assigned_to)}</span>` : ''}
+                </div>
+                <button class="small-btn ${item.is_done ? 'secondary-button' : 'success-button'}" ${activeTripDeleted ? 'disabled' : ''} onclick="toggleChecklistItem(${item.id}, ${!item.is_done})">
+                    ${item.is_done ? 'Mark Undone' : 'Mark Done'}
+                </button>
+            </div>
+        `).join('');
+    }
+
+    async function addChecklistItem(e) {
+        e.preventDefault();
+        if (!activeTrip || activeTripDeleted) return;
+
+        const payload = {
+            share_code: activeTrip.share_code,
+            item_name: document.getElementById('chkItem').value.trim(),
+            assigned_to: document.getElementById('chkAssigned').value.trim()
+        };
+
+        try {
+            const res = await fetch('/api/trips/' + activeTrip.id + '/checklist', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (!res.ok) {
+                if (data.deleted) handleTripDeletedState();
+                throw new Error(data.error || 'Could not add item');
+            }
+            document.getElementById('chkItem').value = '';
+            showWorkspaceMsg('Checklist item added!');
+            loadTripDetails();
+        } catch (err) {
+            showWorkspaceMsg(err.message, true);
+        }
+    }
+
+    async function toggleChecklistItem(itemId, isDone) {
+        if (!activeTrip || activeTripDeleted) return;
+        try {
+            const res = await fetch('/api/trips/' + activeTrip.id + '/checklist/' + itemId + '/toggle', {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    share_code: activeTrip.share_code,
+                    is_done: isDone
+                })
+            });
+            const data = await res.json();
+            if (!res.ok) {
+                if (data.deleted) handleTripDeletedState();
+                throw new Error(data.error || 'Could not update item');
+            }
+            loadTripDetails();
+        } catch (err) {
+            showWorkspaceMsg(err.message, true);
+        }
+    }
+
+    loadMyTrips();
 </script>
 
 </body>
